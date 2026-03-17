@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - UpTrack{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 2rem;">
+    <div class="page-header">
+        <h1 class="page-title">Your Profile</h1>
+        <p class="page-subtitle">Manage your personal information and preferences</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Edit Profile</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('profile') }}">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input type="text" class="form-input" id="name" name="name" value="{{ user.name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" class="form-input" id="phone" name="phone" value="{{ user.phone }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="weight">Weight (kg)</label>
+                        <input type="number" step="0.1" class="form-input" id="weight" name="weight" value="{{ user.weight }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="height">Height (cm)</label>
+                        <input type="number" step="0.1" class="form-input" id="height" name="height" value="{{ user.height }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="activity_level">Activity Level</label>
+                        <select class="form-select" id="activity_level" name="activity_level" required>
+                            <option value="sedentary" {% if user.activity_level == 'sedentary' %}selected{% endif %}>Sedentary</option>
+                            <option value="lightly_active" {% if user.activity_level == 'lightly_active' %}selected{% endif %}>Lightly Active</option>
+                            <option value="moderately_active" {% if user.activity_level == 'moderately_active' %}selected{% endif %}>Moderately Active</option>
+                            <option value="very_active" {% if user.activity_level == 'very_active' %}selected{% endif %}>Very Active</option>
+                            <option value="extra_active" {% if user.activity_level == 'extra_active' %}selected{% endif %}>Extra Active</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dietary Preferences</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegetarian" name="dietary_preferences" value="vegetarian" {% if 'vegetarian' in user.dietary_preferences %}checked{% endif %}>
+                            <label for="vegetarian">Vegetarian</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegan" name="dietary_preferences" value="vegan" {% if 'vegan' in user.dietary_preferences %}checked{% endif %}>
+                            <label for="vegan">Vegan</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="gluten_free" name="dietary_preferences" value="gluten_free" {% if 'gluten_free' in user.dietary_preferences %}checked{% endif %}>
+                            <label for="gluten_free">Gluten-Free</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="keto" name="dietary_preferences" value="keto" {% if 'keto' in user.dietary_preferences %}checked{% endif %}>
+                            <label for="keto">Keto</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Health Conditions</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="diabetes" name="health_conditions" value="diabetes" {% if 'diabetes' in user.health_conditions %}checked{% endif %}>
+                            <label for="diabetes">Diabetes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hypertension" name="health_conditions" value="hypertension" {% if 'hypertension' in user.health_conditions %}checked{% endif %}>
+                            <label for="hypertension">Hypertension</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="heart_disease" name="health_conditions" value="heart_disease" {% if 'heart_disease' in user.health_conditions %}checked{% endif %}>
+                            <label for="heart_disease">Heart Disease</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Fitness Goals</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="weight_loss" name="fitness_goals" value="weight_loss" {% if 'weight_loss' in user.fitness_goals %}checked{% endif %}>
+                            <label for="weight_loss">Weight Loss</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="muscle_gain" name="fitness_goals" value="muscle_gain" {% if 'muscle_gain' in user.fitness_goals %}checked{% endif %}>
+                            <label for="muscle_gain">Muscle Gain</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="endurance" name="fitness_goals" value="endurance" {% if 'endurance' in user.fitness_goals %}checked{% endif %}>
+                            <label for="endurance">Endurance</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="general_fitness" name="fitness_goals" value="general_fitness" {% if 'general_fitness' in user.fitness_goals %}checked{% endif %}>
+                            <label for="general_fitness">General Fitness</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

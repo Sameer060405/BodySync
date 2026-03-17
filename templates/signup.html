@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - UpTrack{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-10">
+    <!-- Logo -->
+    <div class="flex flex-col items-center mb-8">
+        <div class="flex items-center gap-3 mb-2">
+            <div class="w-12 h-12 bg-gradient-to-br from-emerald-400 via-blue-500 to-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-base shadow-lg shadow-blue-500/30" style="font-family:'Space Grotesk',sans-serif;">UT</div>
+            <span class="text-3xl font-bold logo-text logo-gradient" style="font-family:'Space Grotesk',sans-serif;">UpTrack</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm">Start your fitness journey today</p>
+    </div>
+    <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 p-8">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center" style="font-family:'Space Grotesk',sans-serif;">Create your account</h2>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('signup') }}">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input type="text" class="form-input" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" class="form-input" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" class="form-input" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="dob">Date of Birth</label>
+                        <input type="date" class="form-input" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="gender">Gender</label>
+                        <select class="form-select" id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="weight">Weight (kg)</label>
+                        <input type="number" step="0.1" class="form-input" id="weight" name="weight" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="height">Height (cm)</label>
+                        <input type="number" step="0.1" class="form-input" id="height" name="height" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="activity_level">Activity Level</label>
+                        <select class="form-select" id="activity_level" name="activity_level" required>
+                            <option value="sedentary">Sedentary (little or no exercise)</option>
+                            <option value="lightly_active">Lightly Active (light exercise 1-3 days/week)</option>
+                            <option value="moderately_active">Moderately Active (moderate exercise 3-5 days/week)</option>
+                            <option value="very_active">Very Active (hard exercise 6-7 days/week)</option>
+                            <option value="extra_active">Extra Active (very hard exercise, physical job)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dietary Preferences</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegetarian" name="dietary_preferences" value="vegetarian">
+                            <label for="vegetarian">Vegetarian</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegan" name="dietary_preferences" value="vegan">
+                            <label for="vegan">Vegan</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="gluten_free" name="dietary_preferences" value="gluten_free">
+                            <label for="gluten_free">Gluten-Free</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="keto" name="dietary_preferences" value="keto">
+                            <label for="keto">Keto</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Health Conditions (if any)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="diabetes" name="health_conditions" value="diabetes">
+                            <label for="diabetes">Diabetes</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hypertension" name="health_conditions" value="hypertension">
+                            <label for="hypertension">Hypertension</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="heart_disease" name="health_conditions" value="heart_disease">
+                            <label for="heart_disease">Heart Disease</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="none" name="health_conditions" value="none">
+                            <label for="none">None</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Fitness Goals</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="weight_loss" name="fitness_goals" value="weight_loss">
+                            <label for="weight_loss">Weight Loss</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="muscle_gain" name="fitness_goals" value="muscle_gain">
+                            <label for="muscle_gain">Muscle Gain</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="endurance" name="fitness_goals" value="endurance">
+                            <label for="endurance">Endurance</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="general_fitness" name="fitness_goals" value="general_fitness">
+                            <label for="general_fitness">General Fitness</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" class="form-input" id="password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirm_password">Confirm Password</label>
+                        <input type="password" class="form-input" id="confirm_password" name="confirm_password" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </div>
+
+                <div class="text-center" style="margin-top: 1rem;">
+                    <p>Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary-color);">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

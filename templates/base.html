@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}UpTrack - Your AI-Powered Health Companion{% endblock %}</title>
+    
+    <!-- Alpine.js for interactive UI elements like mobile menu and modals -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        secondary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Load custom styles for fallbacks -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Space Grotesk', sans-serif; }
+        .logo-text { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.5px; }
+        /* Animated gradient logo */
+        .logo-gradient {
+            background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6);
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Logo image — invert to white in dark mode */
+        .logo-img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+            transition: filter 0.3s ease, transform 0.3s ease;
+            filter: brightness(0) saturate(100%) invert(28%) sepia(10%) saturate(400%) hue-rotate(180deg);
+        }
+        .dark .logo-img {
+            filter: brightness(0) invert(1) opacity(0.92);
+        }
+        .logo-img:hover { transform: scale(1.04); }
+        /* 3D card hover effect */
+        .card-3d {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .card-3d:hover {
+            transform: translateY(-6px) rotateX(3deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased min-h-screen flex flex-col transition-colors duration-200" x-data="{ darkMode: false, mobileMenuOpen: false }" :class="{ 'dark': darkMode }">
+    
+    <!-- Navigation -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 transition-colors duration-200 dark:bg-gray-900/80 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-emerald-400 via-blue-500 to-violet-600 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-blue-500/30 tracking-tight" style="font-family:'Space Grotesk',sans-serif;">
+                        UT
+                    </div>
+                    <a href="{{ url_for('home') }}" class="text-2xl font-bold logo-text logo-gradient">
+                        UpTrack
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex flex-1 justify-center space-x-1">
+                    <a href="{{ url_for('dashboard') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'dashboard' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Dashboard</a>
+                    <a href="{{ url_for('activities') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'activities' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Activities</a>
+                    <a href="{{ url_for('workouts') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'workouts' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Workouts</a>
+                    <a href="{{ url_for('meals') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'meals' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Meals</a>
+                    <a href="{{ url_for('goals') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'goals' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Goals</a>
+                    <a href="{{ url_for('progress') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'progress' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Progress</a>
+                    <a href="{{ url_for('posture') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'posture' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Posture</a>
+                    <a href="{{ url_for('profile') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.endpoint == 'profile' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white{% endif %}">Profile</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button @click="darkMode = !darkMode" class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors">
+                        <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <svg x-cloak x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </button>
+                    {% if session.user_id %}
+                        <a href="{{ url_for('logout') }}" class="px-4 py-2 text-sm font-medium rounded-lg text-gray-600 bg-gray-100 hover:bg-gray-200 dark:text-gray-300 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors">Login</a>
+                        <a href="{{ url_for('signup') }}" class="px-4 py-2 text-sm font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700 shadow-sm shadow-primary-500/30 transition-all">Sign Up</a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden gap-2">
+                    <button @click="darkMode = !darkMode" class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors">
+                        <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <svg x-cloak x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </button>
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white p-2">
+                        <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg x-cloak x-show="mobileMenuOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-cloak x-show="mobileMenuOpen" class="md:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="{{ url_for('dashboard') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'dashboard' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Dashboard</a>
+                <a href="{{ url_for('activities') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'activities' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Activities</a>
+                <a href="{{ url_for('workouts') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'workouts' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Workouts</a>
+                <a href="{{ url_for('meals') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'meals' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Meals</a>
+                <a href="{{ url_for('goals') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'goals' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Goals</a>
+                <a href="{{ url_for('progress') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'progress' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Progress</a>
+                <a href="{{ url_for('posture') }}" class="block px-3 py-2 rounded-md font-medium {% if request.endpoint == 'posture' %}bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400{% else %}text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800{% endif %}">Posture</a>
+                
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-2">
+                    {% if session.user_id %}
+                        <a href="{{ url_for('logout') }}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800">Login</a>
+                        <a href="{{ url_for('signup') }}" class="block px-3 py-2 rounded-md text-base font-medium text-primary-600 hover:bg-primary-50 dark:text-primary-400 dark:hover:bg-primary-900/30 mt-1">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow dark:bg-gray-900 transition-colors duration-200">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+                    {% for category, message in messages %}
+                        <div class="flex p-4 rounded-lg bg-white border dark:bg-gray-800 
+                            {% if category == 'success' %}border-green-200 text-green-800 dark:border-green-900/50 dark:text-green-400{% else %}border-red-200 text-red-800 dark:border-red-900/50 dark:text-red-400{% endif %} shadow-sm items-center gap-3 animate-fade-in-down">
+                            
+                            {% if category == 'success' %}
+                                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            {% else %}
+                                <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                            {% endif %}
+                            <span class="text-sm font-medium">{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Content Block -->
+        <div class="w-full">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8 dark:bg-gray-900 dark:border-gray-800 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-500 dark:text-gray-400 text-sm">
+                &copy; {{ datetime.datetime.now().year }} UpTrack. Powered by AI for better health.
+            </p>
+        </div>
+    </footer>
+
+    <!-- CSS Animation for toasts -->
+    <style>
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-down { animation: fadeInDown 0.3s ease-out; }
+        
+        /* Apply dark mode to inputs explicitly when inside dark mode container */
+        .dark input:not([type="checkbox"]):not([type="radio"]), 
+        .dark select, 
+        .dark textarea {
+            background-color: #374151; /* gray-700 */
+            border-color: #4b5563; /* gray-600 */
+            color: #f9fafb; /* gray-50 */
+        }
+        
+        .dark .card {
+            background-color: #1f2937; /* gray-800 */
+            border-color: #374151; /* gray-700 */
+            color: #f9fafb;
+        }
+    </style>
+
+    <!-- Chat Widget -->
+    <div x-data="chatbot()" class="fixed bottom-6 right-6 z-50 animate-fade-in-down" style="animation-duration: 0.5s;">
+        <!-- Chat Button -->
+        <button @click="toggleChat()" x-show="!isOpen" x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 scale-50 translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0" class="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all text-white relative focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            <span class="absolute top-0 right-0 flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-secondary-500"></span>
+            </span>
+        </button>
+
+        <!-- Chat Window -->
+        <div x-cloak x-show="isOpen" @click.away="isOpen = false" x-transition:enter="transition ease-out duration-300 transform origin-bottom-right" x-transition:enter-start="opacity-0 scale-90 translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0" x-transition:leave="transition ease-in duration-200 transform origin-bottom-right" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-90 translate-y-4" class="w-80 sm:w-96 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-100 dark:border-gray-800" style="height: 500px; max-height: 80vh;">
+            <!-- Header -->
+            <div class="px-4 py-3 bg-gradient-to-r from-primary-600 to-primary-700 flex justify-between items-center text-white shrink-0 shadow-sm relative z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">Wellness Coach</h3>
+                        <p class="text-xs text-primary-100 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Online
+                        </p>
+                    </div>
+                </div>
+                <button @click="isOpen = false" class="text-white hover:bg-white/20 p-1.5 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Messages List -->
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50/50 dark:bg-gray-900/50 space-y-4 scroll-smooth">
+                <template x-for="(msg, index) in messages" :key="index">
+                    <div class="flex" :class="msg.role === 'user' ? 'justify-end' : 'justify-start'">
+                        <div class="max-w-[85%] rounded-2xl px-4 py-2 text-sm shadow-sm"
+                             :class="msg.role === 'user' ? 'bg-primary-600 text-white rounded-br-none' : 'bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-bl-none prose prose-sm dark:prose-invert'">
+                             <span x-html="renderMarkdown(msg.content)"></span>
+                        </div>
+                    </div>
+                </template>
+                <!-- Loading indicator -->
+                <div x-show="isLoading" class="flex justify-start">
+                    <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl rounded-bl-none px-4 py-3 shadow-sm flex items-center gap-1">
+                        <div class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay: 0ms"></div>
+                        <div class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay: 150ms"></div>
+                        <div class="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style="animation-delay: 300ms"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Form -->
+            <div class="p-3 bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 shrink-0">
+                <form @submit.prevent="sendMessage()" class="flex items-center gap-2">
+                    <input type="text" x-model="userInput" placeholder="Ask about health, workouts..." 
+                           class="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm bg-gray-50 dark:bg-gray-900 dark:text-white transition-colors"
+                           :disabled="isLoading">
+                    <button type="submit" 
+                            class="p-2 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                            :disabled="isLoading || !userInput.trim()">
+                        <svg class="w-4 h-4 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Markdown Parser for Chat -->
+    <script>
+        function renderMarkdown(str) {
+            if (!str) return '';
+            let html = str;
+            // Bold
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Italic
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            // Code block
+            html = html.replace(/```([\s\S]*?)```/g, '<code class="bg-gray-100 dark:bg-gray-800 p-1 rounded block text-xs overflow-x-auto">$1</code>');
+            // Inline code
+            html = html.replace(/`(.*?)`/g, '<code class="bg-gray-100 dark:bg-gray-800 px-1 rounded">$1</code>');
+            // Lists
+            html = html.replace(/- (.*)/g, '<li class="ml-4">$1</li>');
+            // Newlines
+            html = html.replace(/\n/g, '<br>');
+            return html;
+        }
+
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('chatbot', () => ({
+                isOpen: false,
+                isLoading: false,
+                userInput: '',
+                messages: [
+                    { role: 'assistant', content: 'Hi there! 👋 I am your Wellness Coach. How can I help you achieve your fitness and health goals today?' }
+                ],
+                
+                toggleChat() {
+                    this.isOpen = !this.isOpen;
+                    if(this.isOpen) {
+                        setTimeout(() => this.scrollToBottom(), 100);
+                    }
+                },
+
+                scrollToBottom() {
+                    const el = document.getElementById('chatMessages');
+                    if(el) { el.scrollTop = el.scrollHeight; }
+                },
+
+                async sendMessage() {
+                    if (!this.userInput.trim()) return;
+                    
+                    const userMsg = this.userInput.trim();
+                    this.userInput = '';
+                    
+                    // Add user message to UI
+                    this.messages.push({ role: 'user', content: userMsg });
+                    this.scrollToBottom();
+                    
+                    this.isLoading = true;
+                    this.scrollToBottom();
+                    
+                    try {
+                        const response = await fetch('/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ message: userMsg })
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (response.ok) {
+                            this.messages.push({ role: 'assistant', content: data.reply });
+                        } else {
+                            this.messages.push({ role: 'assistant', content: data.reply || data.error || "I'm sorry, I'm having trouble connecting to my brain right now. Please try again later." });
+                        }
+                    } catch (error) {
+                        this.messages.push({ role: 'assistant', content: "An error occurred connecting to the server. Please check your network." });
+                    } finally {
+                        this.isLoading = false;
+                        setTimeout(() => this.scrollToBottom(), 50);
+                    }
+                }
+            }))
+        })
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - UpTrack{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 2rem;">
+    <div class="page-header">
+        <h1 class="page-title">Your Progress</h1>
+        <p class="page-subtitle">Visualize your health and fitness journey</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Activity Progress</h2>
+        </div>
+        <div class="card-body">
+            <div id="activityChart" style="height: 400px;"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Workout Progress</h2>
+        </div>
+        <div class="card-body">
+            <div id="workoutChart" style="height: 400px;"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Nutrition Progress</h2>
+        </div>
+        <div class="card-body">
+            <div id="mealChart" style="height: 400px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Activity Chart
+    var activityDates = {{ activity_dates|safe }};
+    var stepsData = {{ steps_data|safe }};
+    var caloriesData = {{ calories_data|safe }};
+
+    var activityTrace1 = {
+        x: activityDates,
+        y: stepsData,
+        name: 'Steps',
+        type: 'scatter',
+        mode: 'lines+markers',
+        line: {color: '#6366f1'}
+    };
+
+    var activityTrace2 = {
+        x: activityDates,
+        y: caloriesData,
+        name: 'Calories Burned',
+        type: 'scatter',
+        mode: 'lines+markers',
+        yaxis: 'y2',
+        line: {color: '#10b981'}
+    };
+
+    var activityLayout = {
+        title: 'Daily Steps & Calories Burned',
+        xaxis: {title: 'Date'},
+        yaxis: {title: 'Steps'},
+        yaxis2: {
+            title: 'Calories',
+            overlaying: 'y',
+            side: 'right'
+        }
+    };
+
+    Plotly.newPlot('activityChart', [activityTrace1, activityTrace2], activityLayout);
+
+    // Workout Chart
+    var workoutDates = {{ workout_dates|safe }};
+    var workoutDuration = {{ workout_duration|safe }};
+
+    var workoutTrace = {
+        x: workoutDates,
+        y: workoutDuration,
+        type: 'bar',
+        marker: {color: '#f59e0b'}
+    };
+
+    var workoutLayout = {
+        title: 'Workout Duration Over Time',
+        xaxis: {title: 'Date'},
+        yaxis: {title: 'Duration (minutes)'}
+    };
+
+    Plotly.newPlot('workoutChart', [workoutTrace], workoutLayout);
+
+    // Meal Chart
+    var mealDates = {{ meal_dates|safe }};
+    var mealCalories = {{ meal_calories|safe }};
+
+    var mealTrace = {
+        x: mealDates,
+        y: mealCalories,
+        type: 'scatter',
+        mode: 'lines+markers',
+        fill: 'tozeroy',
+        line: {color: '#ef4444'}
+    };
+
+    var mealLayout = {
+        title: 'Daily Calorie Intake',
+        xaxis: {title: 'Date'},
+        yaxis: {title: 'Calories'}
+    };
+
+    Plotly.newPlot('mealChart', [mealTrace], mealLayout);
+</script>
+{% endblock %}
