@@ -1,6 +1,6 @@
-# WellnessAI - AI-Powered Health & Fitness Tracker
+# BodySync - AI-Powered Health & Fitness Tracker
 
-WellnessAI is a full-stack health and fitness web application powered by dual AI (Google Gemini + OpenAI) with real-time posture detection, personalized workout/nutrition planning, and comprehensive health tracking. Built with Flask, MongoDB, and a modern Tailwind CSS UI.
+BodySync is a full-stack health and fitness web application powered by dual AI (Google Gemini + OpenAI) with real-time posture detection, personalized workout/nutrition planning, and comprehensive health tracking. Built with Flask, MongoDB, and a modern Tailwind CSS UI.
 
 ## Features
 
@@ -64,7 +64,7 @@ WellnessAI is a full-stack health and fitness web application powered by dual AI
 
 ```bash
 git clone <your-repository-url>
-cd WellnessAI
+cd BodySync
 ```
 
 ### 2. Create Virtual Environment
@@ -96,7 +96,7 @@ Create a `.env` file in the project root:
 SECRET_KEY=your-super-secret-key-change-in-production
 
 # MongoDB
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/wellnessai_db
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/bodysync_db
 
 # Gmail (for email OTP)
 GMAIL_USER=your-email@gmail.com
@@ -111,7 +111,7 @@ OPENAI_API_KEY=sk-your-openai-api-key
 1. Go to [Google Account](https://myaccount.google.com/) → Security
 2. Enable 2-Step Verification
 3. Under 2-Step Verification → **App passwords**
-4. Generate a password for "WellnessAI" → copy the 16-character code
+4. Generate a password for "BodySync" → copy the 16-character code
 
 #### Get a Gemini API Key
 1. Go to [Google AI Studio](https://aistudio.google.com/)
@@ -135,7 +135,7 @@ Visit `http://localhost:8000` in your browser.
 ## Project Structure
 
 ```
-WellnessAI/
+BodySync/
 ├── app.py                        # Flask application, all routes & business logic
 ├── requirements.txt              # Python dependencies
 ├── vercel.json                   # Vercel deployment config
@@ -211,4 +211,4 @@ MIT License — open source and free to use.
 
 ---
 
-**WellnessAI** — Track smarter. Move better. Live healthier.
+**BodySync** — Track smarter. Move better. Live healthier.

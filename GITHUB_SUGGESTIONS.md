@@ -4,19 +4,19 @@
 
 ### Option 1 (Recommended)
 ```
-wellnessai
+bodysync
 ```
 **Why**: Simple, memorable, matches the app name
 
 ### Option 2
 ```
-wellness-ai
+body-sync
 ```
 **Why**: More readable with hyphen, SEO-friendly
 
 ### Option 3
 ```
-wellnessai-tracker
+bodysync-tracker
 ```
 **Why**: Descriptive, includes "tracker" keyword
 
@@ -28,7 +28,7 @@ ai-health-tracker
 
 ### Option 5
 ```
-wellnessai-fitness
+bodysync-fitness
 ```
 **Why**: Includes fitness keyword
 
@@ -43,7 +43,7 @@ AI-powered health and fitness tracking application with personalized workout pla
 
 ### Option 2 (Detailed)
 ```
-WellnessAI - A comprehensive full-stack health and fitness tracker with AI-powered workout generation, personalized meal planning, activity tracking, and intelligent health insights. Features secure authentication, data visualization, and MongoDB integration.
+BodySync - A comprehensive full-stack health and fitness tracker with AI-powered workout generation, personalized meal planning, activity tracking, and intelligent health insights. Features secure authentication, data visualization, and MongoDB integration.
 ```
 
 ### Option 3 (Feature-Focused)
@@ -91,7 +91,7 @@ full-stack
 
 ### Repository Name
 ```
-wellnessai
+bodysync
 ```
 
 ### Description
@@ -141,7 +141,7 @@ Add these badges to the top of your README.md:
 Add this at the top of README.md:
 
 ```markdown
-# WellnessAI
+# BodySync
 
 > AI-Powered Health & Fitness Tracker
 
@@ -160,7 +160,7 @@ AI-powered health and fitness tracking application with personalized workout pla
 
 ## ✅ Final Recommendation
 
-**Repository Name**: `wellnessai`
+**Repository Name**: `bodysync`
 
 **Description**: 
 ```

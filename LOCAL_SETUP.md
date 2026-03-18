@@ -1,4 +1,4 @@
-# Local Setup Guide - WellnessAI
+# Local Setup Guide - BodySync
 
 ## Step-by-Step Instructions for Windows
 
@@ -90,7 +90,7 @@ The app will start at: **http://localhost:5000**
 
 1. Open your browser
 2. Go to: `http://localhost:5000`
-3. You should see the WellnessAI homepage!
+3. You should see the BodySync homepage!
 
 ## Quick Test (Without Full Setup)
 

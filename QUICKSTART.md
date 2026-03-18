@@ -1,4 +1,4 @@
-# Quick Start Guide - WellnessAI
+# Quick Start Guide - BodySync
 
 ## 🚀 Getting Started in 5 Minutes
 

@@ -73,7 +73,7 @@ def init_database():
         # Test connection
         client.server_info()
         
-        db = client['wellnessai_db']
+        db = client['bodysync_db']
         
         # Collections
         users_collection = db['users']

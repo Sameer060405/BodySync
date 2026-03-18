@@ -1,4 +1,4 @@
-# Quick Setup Guide - WellnessAI
+# Quick Setup Guide - BodySync
 
 ## 🚀 5-Minute Setup
 
@@ -28,7 +28,7 @@ Create `.env` in project root:
 
 ```env
 SECRET_KEY=generate-random-key-here
-MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/wellnessai_db
+MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/bodysync_db
 GMAIL_USER=your-email@gmail.com
 GMAIL_PASSWORD=your-gmail-app-password
 OPENAI_API_KEY=sk-optional-key

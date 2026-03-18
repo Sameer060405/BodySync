@@ -1,4 +1,4 @@
-# 🚀 How to Run WellnessAI Locally
+# 🚀 How to Run BodySync Locally
 
 ## Quick Start (3 Steps)
 
@@ -88,7 +88,7 @@ Edit `config.json`:
 
 Once you run `python app.py`, the app will be available at:
 - **URL**: http://localhost:5000
-- **Homepage**: You'll see the WellnessAI landing page
+- **Homepage**: You'll see the BodySync landing page
 
 ### First Steps:
 1. Click "Sign Up" to create account
